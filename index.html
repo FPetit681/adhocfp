@@ -6,14 +6,14 @@
 <title>Onnozele Kinderen Wandeling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sansita:wght@700;800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sansita:wght@700;800&family=Nunito+Sans:wght@400;600;800&family=Gochi+Hand&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: warm, gezellig, dorps — een uitnodiging van de buren
 IDEA: een winterse kerstkaart waar je doorheen wandelt
 PICTURE: nachtelijk sneeuwlandschap met kerstbomen, lichtjes, ster en wandelaars met lantaarns
 COLOUR and TYPE: diep nachtblauw, kaarsgoud, kerstrood; Sansita + Nunito Sans
-LAYOUT: vaste scène achter, navigatie bovenaan, drie pagina's via #home #praktisch #route
+LAYOUT: vaste scène achter, navigatie bovenaan, vier pagina's via #home #praktisch #route #fotos
 */
 :root{color-scheme:dark;--night:#0d1f3c;--night2:#16305a;--gold:#f4b942;--red:#d2392f;--snow:#f3f6fb;--ink:#f3f6fb;--muted:#c3cfe3;--panel:rgba(10,24,48,.82);--line:rgba(243,246,251,.16)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -49,7 +49,7 @@ main{position:relative;z-index:2;min-height:calc(100vh - 140px)}
 .chip{background:rgba(9,20,40,.75);border:1px solid var(--line);border-radius:14px;padding:10px 16px;white-space:nowrap}
 .chip b{color:var(--gold);display:block;font-size:13px;font-weight:800}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--gold);color:#1b1405;font-weight:800;text-decoration:none;margin:0 10px 10px 0}
-.btn.alt{background:transparent;color:var(--snow);border:2px solid var(--snow)}
+.btn.alt{background:rgba(9,20,40,.75);color:var(--snow);border:2px solid var(--snow)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,40px);backdrop-filter:blur(4px)}
 h2{font:800 clamp(32px,4.4vw,48px)/1.05 Sansita,serif;margin:0 0 12px;text-wrap:balance}
 h3{font:700 22px/1.2 Sansita,serif;margin:0 0 8px;color:var(--gold)}
@@ -81,8 +81,36 @@ p{max-width:68ch}
 .stops li.off{display:none}
 footer{position:relative;z-index:2;background:rgba(6,14,30,.92);border-top:1px solid var(--line);text-align:center;padding:26px 16px;font-size:15px;color:var(--muted)}
 footer strong{color:var(--snow)}
+.chip small{display:block;color:var(--muted);font-size:13px}
+.duo{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:22px}
+.map{margin:0;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.map a{display:block}.map img{display:block;width:100%;height:auto}
+.map figcaption{padding:16px 20px 20px}
+.map figcaption b{font:800 24px/1.1 Sansita,serif;color:var(--gold);display:block;margin-bottom:4px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.facts li{background:rgba(9,20,40,.75);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800}
+.callout{border-left:4px solid var(--gold);padding:4px 0 4px 18px;margin:22px 0 0}
+.welkom{display:inline-block;background:var(--red);color:#fff;font:800 22px/1 Sansita,serif;padding:8px 16px;border-radius:12px;transform:rotate(-2deg);margin:4px 0 14px}
+/* fotopagina */
+.fotohead{position:relative}
+.stamp{position:absolute;right:clamp(10px,3vw,40px);top:-6px;width:118px;height:118px;border-radius:50%;border:3px dashed var(--gold);display:grid;place-items:center;text-align:center;font:800 15px/1.15 Sansita,serif;color:var(--gold);transform:rotate(12deg);background:rgba(9,20,40,.6)}
+.board{display:grid;gap:34px 30px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));align-items:start;margin-top:34px}
+.polaroid{display:block;width:100%;margin:0;padding:12px 12px 0;background:#fdfcf7;color:#1d2433;border:0;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));transition:transform .25s ease;cursor:zoom-in;position:relative;font:inherit;text-align:left}
+.polaroid:hover,.polaroid:focus-visible{transform:rotate(0) scale(1.03);z-index:3}
+.polaroid:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#ccd}
+.polaroid.wide img{aspect-ratio:4/3}
+.polaroid span{display:block;font:24px/1.15 "Gochi Hand",cursive;padding:12px 4px 16px;text-wrap:balance}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(244,185,66,.75);transform:rotate(var(--t,-3deg));box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.polaroid.red::before{background:rgba(210,57,47,.7)}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:94vh}
+.lightbox::backdrop{background:rgba(4,10,22,.88)}
+.lightbox figure{margin:0;background:#fdfcf7;padding:12px;border-radius:4px}
+.lightbox img{display:block;max-width:100%;max-height:calc(94vh - 90px);width:auto;height:auto;margin:auto}
+.lightbox figcaption{font:24px/1.2 "Gochi Hand",cursive;color:#1d2433;padding:10px 4px 2px;text-align:center}
+.lightbox button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font:800 22px/1 sans-serif;cursor:pointer}
 @media(max-width:860px){.routegrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav{margin-left:0;width:100%}nav a{padding:10px 12px;font-size:14px}.hero{padding-bottom:40vh}.times li{grid-template-columns:5em minmax(0,1fr)}.times time{font-size:20px}.fig{min-height:340px}}
+@media(max-width:600px){nav{margin-left:0;width:100%}nav a{padding:10px 12px;font-size:14px}.hero{padding-bottom:40vh}.times li{grid-template-columns:5em minmax(0,1fr)}.times time{font-size:20px}.fig{min-height:340px}.stamp{position:static;transform:rotate(-4deg);margin:0 0 10px;width:100px;height:100px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -122,7 +150,8 @@ footer strong{color:var(--snow)}
 <nav aria-label="Hoofdmenu">
 <a href="#home" data-p="home">De wandeling 2026</a>
 <a href="#praktisch" data-p="praktisch">Praktische zaken</a>
-<a href="#route" data-p="route">De route</a>
+<a href="#route" data-p="route">De routes</a>
+<a href="#fotos" data-p="fotos">Foto's</a>
 </nav>
 </div>
 </header>
@@ -133,9 +162,15 @@ footer strong{color:var(--snow)}
 <div class="band hero"><div class="wrap">
 <h1>De Onnozele Kinderenwandeling <span class="year">28 december 2026</span></h1>
 <div class="panel">
-<p>Tussen kerst en oud en nieuw trekken we de wandelschoenen weer aan. Als het meezit een winterse tocht door het mooie Zuid-Limburgse land.</p>
-<p>Jan V. en Frank hebben het op zich genomen ook dit jaar de wandeling te organiseren. De lengte van de route zal tussen 10 en 12 kilometer zijn, maar er wordt rekening gehouden met deelnemers die liever een kortere afstand afleggen. En..... de lunch is natuurlijk het hoogtepunt. Ook als je niet meewandelt kun je daarbij aansluiten.</p>
-<p style="margin-bottom:0"><strong style="color:var(--gold)"> Op de routekaart zie je het gebied waarbinnen we de wandeling gaan uitzetten. Ga naar de pagina met praktische zaken voor verdere informatie!</strong></p>
+<p>Tussen kerst en oud en nieuw trekken we de wandelschoenen weer aan. Dit jaar rond Slenaken, in het mooie Zuid-Limburgse Gulpdal. En als het meezit ligt er sneeuw.</p>
+<p>Jan V. en Frank hebben op 2 december het wandelgebied verkend en twee wandelingen van elk 5,03 km uitgezet. Start, lunch en finish zijn allemaal in Slenaken. Loop je beide wandelingen, dan kom je op ruim 10 kilometer; wie het liever bij één houdt, sluit gewoon aan voor de ochtend, de middag of alleen de lunch. En..... de lunch is natuurlijk het hoogtepunt.</p>
+<div class="chips" style="margin:18px 0 16px">
+<div class="chip"><b>Start</b>10.30 uur<small>Grote parkeerplaats Slenaken</small></div>
+<div class="chip"><b>Lunch</b>12.30 uur<small>Restaurant Berg en Dal</small></div>
+<div class="chip"><b>Middag</b>± 14.00 uur<small>Tweede rondje van 5,03 km</small></div>
+</div>
+<p>Lopen er dit jaar ook nieuwe wandelaars mee? <strong style="color:var(--gold)">Van harte welkom!</strong></p>
+<a class="btn" href="#praktisch">Praktische zaken</a><a class="btn alt" href="#route">Bekijk de routes</a><a class="btn alt" href="#fotos">Foto's</a>
 </div>
 </div></div>
 </section>
@@ -144,8 +179,29 @@ footer strong{color:var(--snow)}
 <section class="page" id="p-praktisch">
 <div class="band"><div class="wrap panel">
 <h2>Praktische zaken</h2>
-<div class="card" style="max-width:560px;margin-top:18px">
-<p class="muted" style="margin:0">Op dit moment willen we graag weten of je meewandelt (met hoeveel personen) en of je voorkeur hebt voor een korte (5km) of langere wandeling (10-12km) Je kunt altijd nog switchen, ook op de dag zélf. Laat ook weten of je mee luncht of alleen komt lunchen. je kunt het doorgeven via de whatsapp van de onnozele kinderen 2026.</p>
+<p>De voorbereidingen voor de Onnozele Kinderenwandeling 2026 zijn in volle gang. Jan en Frank hebben woensdag 2 december het wandelgebied verkend en daar een tweetal prachtige wandelingen uitgezet. Startpunt, lunchpunt en eindpunt allemaal in Slenaken. Gemakkelijk te onthouden dus.</p>
+<p class="welkom">Nieuw dit jaar? Van harte WELKOM!</p>
+<p>Er lopen dit jaar ook een paar wandelaars voor de eerste keer mee.</p>
+
+<ul class="times" style="margin-top:12px">
+<li><time>10.30</time><div><h3>Ochtendwandeling</h3>De ochtendwandeling start om 10.30 uur vanaf de grote parkeerplaats in Slenaken. Te zijner tijd volgt een exacte routebeschrijving. De wandeling beslaat precies 5,03 km van start tot finish. Wegen en paden zijn goed begaanbaar (weinig modder) en er zitten twee stijgingen in die, naar wij inschatten, voor iedereen te doen zijn. Het tempo van de ochtendwandeling wordt aangepast aan de langzaamste lopers… We hopen dat er op 28 december sneeuw ligt.</div></li>
+<li><time>12.30</time><div><h3>Lunch in Berg en Dal</h3>Vanaf 12.30 uur kunnen we lunchen in restaurant Berg en Dal in Slenaken. Degenen die niet willen wandelen en wél willen lunchen kunnen prima aansluiten. Het tempo van de lunch wordt aangepast aan de langzaamste lunchdeelnemer. Lunchgerechten komen op ongeveer € 15,-.</div></li>
+<li><time>± 14.00</time><div><h3>Middagwandeling</h3>En dan is er een middagwandeling voor degenen die er niet genoeg van kunnen krijgen en voor hen die liever ’s middags dan ’s ochtends wandelen. Ook weer start (rond 14.00 uur) en eindpunt in Slenaken bij de grote parkeerplaats en ook weer precies 5,03 km. Deze wandeling kent wat meer hoogtemeters dan de ochtendwandeling, maar is zeker niet als zwaar te categoriseren.</div></li>
+</ul>
+
+<div class="grid" style="margin-top:24px">
+<div class="card">
+<h3>Laat even weten of je komt</h3>
+<p style="margin:0">Voor zover je nog niet hebt laten weten of je meewandelt en/of luncht: laat het s.v.p. in de WhatsApp weten. Ook als je niet deelneemt aan de wandeling(en) en lunch. We kunnen dan met de reserveringen daarmee rekening houden. Een aantal mensen heeft in de WhatsApp al laten weten wel/niet mee te wandelen.</p>
+</div>
+<div class="card">
+<h3>Routes als gpx</h3>
+<p style="margin:0">Wie de routes in gpx-formaat wil ontvangen, moet dat maar even laten weten. De kaartjes staan alvast op de pagina <a href="#route">De routes</a>.</p>
+</div>
+<div class="card">
+<h3>Alvast een opwarmer</h3>
+<p style="margin:0">Op de pagina <a href="#fotos">Foto’s</a> tref je enkele plaatjes aan die we op 2 december hebben geschoten.</p>
+</div>
 </div>
 </div></div>
 </section>
@@ -153,11 +209,39 @@ footer strong{color:var(--snow)}
 <!-- PAGINA 3 -->
 <section class="page" id="p-route">
 <div class="band"><div class="wrap panel">
-<h2>De route</h2>
-<p class="muted">Het gebied waarbinnen we de wandeling gaan uitzetten.</p>
-<img src="routekaart.jpg" width="1214" height="880" alt="Kaart van Zuid-Limburg met Gulpen, Wijlre, Mechelen, Epen en Vaals" style="display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)">
+<h2>De routes</h2>
+<p>Twee rondjes van precies 5,03 km, allebei met start en finish bij de grote parkeerplaats in Slenaken. Klik op een kaart voor de grote versie. Wil je de routes als gpx-bestand? Laat het even weten.</p>
+<div class="duo">
+<figure class="map">
+<a href="fotos/route-ochtend.jpg" target="_blank" rel="noopener"><img src="fotos/route-ochtend.jpg" width="1400" height="1390" alt="Kaart van de ochtendwandeling: vanaf Slenaken naar het zuiden, met een boog via het westen terug langs de beek naar het dorp"></a>
+<figcaption><b>Ochtendwandeling</b>Een lus ten zuiden en westen van het dorp, en via de beek terug naar Slenaken. Twee stijgingen die voor iedereen te doen zijn.
+<ul class="facts"><li>Start 10.30 uur</li><li>5,03 km</li><li>Weinig modder</li></ul></figcaption>
+</figure>
+<figure class="map">
+<a href="fotos/route-middag.jpg" target="_blank" rel="noopener"><img src="fotos/route-middag.jpg" width="1396" height="1400" alt="Kaart van de middagwandeling: vanaf Slenaken langs de beek naar het noorden, dan door de heuvels en het bos terug naar het dorp"></a>
+<figcaption><b>Middagwandeling</b>Langs de beek naar het noorden en door de heuvels en het bos terug. Wat meer hoogtemeters, maar zeker niet zwaar.
+<ul class="facts"><li>Start ± 14.00 uur</li><li>5,03 km</li><li>Iets meer klimmen</li></ul></figcaption>
+</figure>
+</div>
+<p class="note">Een exacte routebeschrijving volgt te zijner tijd.</p>
 </div></div>
 </section>
+
+<!-- PAGINA 4 -->
+<section class="page" id="p-fotos">
+<div class="band"><div class="wrap panel">
+<div class="fotohead">
+<div class="stamp" aria-hidden="true">Verkend op<br>2 dec.</div>
+<h2>Foto’s van de verkenning</h2>
+<p>Als opwarmer: dit kwamen Jan en Frank tegen toen ze op 2 december het gebied rond Slenaken verkenden. Klik op een foto om hem groot te bekijken.</p>
+</div>
+<div class="board" id="board"></div>
+</div></div>
+</section>
+<dialog class="lightbox" id="lightbox" aria-label="Foto vergroot">
+<button type="button" id="lbclose" aria-label="Sluiten">✕</button>
+<figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+</dialog>
 </main>
 
 <footer><strong>Onnozele Kinderen Wandeling 2026</strong></footer>
@@ -185,14 +269,32 @@ el('walkers').innerHTML=W.map(([t,x,y,s])=>`<use href="#${t}" x="${x}" y="${y}" 
 const sn=el('snow');
 sn.innerHTML=Array.from({length:60},()=>{const z=rnd(3,7);return `<i style="left:${rnd(0,100)}%;width:${z}px;height:${z}px;animation-duration:${rnd(8,18)}s;animation-delay:-${rnd(0,18)}s;opacity:${rnd(.4,.9).toFixed(2)}"></i>`}).join('');
 
+/* foto's */
+const F=[
+ ['bever-knaagwerk','Hier is iemand met flinke voortanden aan het werk geweest…',-2.5,''],
+ ['beverdam','…en dat blijkt Bouwbedrijf Bever &amp; Zn. te zijn. Damwerk van topkwaliteit!',2,'red'],
+ ['doorwaadplaats','Doorwaadbare plaats. Laarzen aan of springen maar!',-1.5,''],
+ ['maretak','Maretak genoeg. Wie gaat er onder staan?',1.8,'red'],
+ ['beeld-moeder-kind','Met de kleintjes aan de hand. Wel zo passend op Onnozele Kinderen.',-2,''],
+ ['pastoor-crombach','Pastoor Crombach (1962–2007) houdt een oogje in het zeil.',2.4,''],
+ ['pastoor-crombach-detail','En van dichtbij: hij lacht ons al toe.',-1.2,'red'],
+ ['vakwerk-leem','Bouwen zoals vroeger: vakwerk met leem en vlechtwerk.',1.5,'',1],
+ ['wandelschoen','Dít bedoelen we met stevig schoeisel. Modder mag!',-2.2,'red']
+];
+el('board').innerHTML=F.map(([f,c,r,cls,wide],i)=>`<button type="button" class="polaroid ${cls} ${wide?'wide':''}" style="--r:${r}deg;--t:${i%2?4:-3}deg" data-src="fotos/${f}.jpg"><img src="fotos/${f}.jpg" loading="lazy" width="${wide?1400:1050}" height="${wide?1050:1400}" alt=""><span>${c}</span></button>`).join('');
+const lb=el('lightbox');
+el('board').addEventListener('click',e=>{const b=e.target.closest('.polaroid');if(!b)return;el('lbimg').src=b.dataset.src;el('lbimg').alt=b.querySelector('span').textContent;el('lbcap').innerHTML=b.querySelector('span').innerHTML;lb.showModal()});
+el('lbclose').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
 /* pagina's */
 const show=()=>{
  let h=(location.hash||'#home').slice(1);
- if(!['home','praktisch','route'].includes(h))h='home';
+ if(!['home','praktisch','route','fotos'].includes(h))h='home';
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.p===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  window.scrollTo(0,0);
- document.title=(h==='home'?'':(h==='praktisch'?'Praktische zaken – ':'De route – '))+'Onnozele Kinderen Wandeling';
+ document.title=({home:'',praktisch:'Praktische zaken – ',route:'De routes – ',fotos:'Foto’s – '})[h]+'Onnozele Kinderen Wandeling';
 };
 window.addEventListener('hashchange',show);
 show();
