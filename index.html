@@ -6,7 +6,7 @@
 <title>Onnozele Kinderen Wandeling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sansita:wght@700;800&family=Nunito+Sans:wght@400;600;800&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sansita:wght@700;800&family=Nunito+Sans:wght@400;600;800&family=Gochi+Hand&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: warm, gezellig, dorps — een uitnodiging van de buren
@@ -109,6 +109,27 @@ footer strong{color:var(--snow)}
 .lightbox img{display:block;max-width:100%;max-height:calc(94vh - 90px);width:auto;height:auto;margin:auto}
 .lightbox figcaption{font:24px/1.2 "Gochi Hand",cursive;color:#1d2433;padding:10px 4px 2px;text-align:center}
 .lightbox button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font:800 22px/1 sans-serif;cursor:pointer}
+/* lunchkaart */
+.menu{position:relative;max-width:880px;margin:30px auto 0;background:#fbf7ee;color:#2a2320;border-radius:6px;padding:clamp(28px,5vw,60px) clamp(20px,5vw,64px) clamp(28px,4vw,48px);box-shadow:0 20px 50px rgba(0,0,0,.5);background-image:radial-gradient(rgba(122,30,40,.05) 1px,transparent 1px);background-size:6px 6px}
+.menu::before,.menu::after{content:"";position:absolute;top:-13px;width:110px;height:28px;background:rgba(244,185,66,.78);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.menu::before{left:8%;transform:rotate(-4deg)}.menu::after{right:8%;transform:rotate(3deg);background:rgba(210,57,47,.72)}
+.menu .house{text-align:center;margin-bottom:6px;font:800 13px/1 "Nunito Sans",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#7a1e28}
+.menu h3{font:700 clamp(40px,6vw,60px)/1 "Dancing Script",cursive;color:#7a1e28;text-align:center;margin:0 0 6px}
+.menu .sub{text-align:center;margin:0 auto 26px;color:#6b5d55;font-size:15px}
+.menu h4{font:700 30px/1 "Dancing Script",cursive;color:#7a1e28;margin:28px 0 6px;display:flex;align-items:center;gap:14px}
+.menu h4::after{content:"";flex:1;border-top:1px solid rgba(122,30,40,.3)}
+.dish{list-style:none;margin:0;padding:0}
+.dish li{padding:12px 0;border-bottom:1px dashed rgba(42,35,32,.18)}
+.dish li:last-child{border:0}
+.dish .row{display:flex;align-items:baseline;gap:10px}
+.dish b{font:800 17px/1.25 "Nunito Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.dish .dots{flex:1;border-bottom:2px dotted rgba(42,35,32,.35);transform:translateY(-4px);min-width:20px}
+.dish .eur{font:800 18px/1 "Nunito Sans",sans-serif;color:#7a1e28;white-space:nowrap}
+.dish p{margin:3px 0 0;font-size:15px;color:#5a4e48;max-width:none}
+.veg{display:inline-block;width:15px;height:15px;margin-left:6px;vertical-align:-1px}
+.tip{background:#7a1e28;color:#fff;border-radius:14px;padding:16px 20px;margin:26px 0 0;transform:rotate(-.6deg)}
+.tip strong{font:700 24px/1 "Dancing Script",cursive;margin-right:6px}
+.menu .foot{text-align:center;font-size:14px;color:#6b5d55;margin:22px auto 0}
 @media(max-width:860px){.routegrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav{margin-left:0;width:100%}nav a{padding:10px 12px;font-size:14px}.hero{padding-bottom:40vh}.times li{grid-template-columns:5em minmax(0,1fr)}.times time{font-size:20px}.fig{min-height:340px}.stamp{position:static;transform:rotate(-4deg);margin:0 0 10px;width:100px;height:100px;font-size:13px}}
 </style>
@@ -151,6 +172,7 @@ footer strong{color:var(--snow)}
 <a href="#home" data-p="home">De wandeling 2026</a>
 <a href="#praktisch" data-p="praktisch">Praktische zaken</a>
 <a href="#route" data-p="route">De routes</a>
+<a href="#lunch" data-p="lunch">Lunch</a>
 <a href="#fotos" data-p="fotos">Foto's</a>
 </nav>
 </div>
@@ -185,7 +207,7 @@ footer strong{color:var(--snow)}
 
 <ul class="times" style="margin-top:12px">
 <li><time>10.30</time><div><h3>Ochtendwandeling</h3>De ochtendwandeling start om 10.30 uur vanaf de grote parkeerplaats in Slenaken. Te zijner tijd volgt een exacte routebeschrijving. De wandeling beslaat precies 5,03 km van start tot finish. Wegen en paden zijn goed begaanbaar (weinig modder) en er zitten twee stijgingen in die, naar wij inschatten, voor iedereen te doen zijn. Het tempo van de ochtendwandeling wordt aangepast aan de langzaamste lopers… We hopen dat er op 28 december sneeuw ligt.</div></li>
-<li><time>12.30</time><div><h3>Lunch in Berg en Dal</h3>Vanaf 12.30 uur kunnen we lunchen in restaurant Berg en Dal in Slenaken. Degenen die niet willen wandelen en wél willen lunchen kunnen prima aansluiten. Het tempo van de lunch wordt aangepast aan de langzaamste lunchdeelnemer. Lunchgerechten komen op ongeveer € 15,-.</div></li>
+<li><time>12.30</time><div><h3>Lunch in Berg en Dal</h3>Vanaf 12.30 uur kunnen we lunchen in restaurant Berg en Dal in Slenaken. Degenen die niet willen wandelen en wél willen lunchen kunnen prima aansluiten. Het tempo van de lunch wordt aangepast aan de langzaamste lunchdeelnemer. Lunchgerechten komen op ongeveer € 15,-. <a href="#lunch">Bekijk de lunchkaart</a>.</div></li>
 <li><time>± 14.00</time><div><h3>Middagwandeling</h3>En dan is er een middagwandeling voor degenen die er niet genoeg van kunnen krijgen en voor hen die liever ’s middags dan ’s ochtends wandelen. Ook weer start (rond 14.00 uur) en eindpunt in Slenaken bij de grote parkeerplaats en ook weer precies 5,03 km. Deze wandeling kent wat meer hoogtemeters dan de ochtendwandeling, maar is zeker niet als zwaar te categoriseren.</div></li>
 </ul>
 
@@ -224,6 +246,26 @@ footer strong{color:var(--snow)}
 </figure>
 </div>
 <p class="note">Een exacte routebeschrijving volgt te zijner tijd.</p>
+</div></div>
+</section>
+
+<!-- PAGINA LUNCH -->
+<section class="page" id="p-lunch">
+<div class="band"><div class="wrap panel">
+<h2>Lunch in Berg en Dal</h2>
+<p>Na de ochtendwandeling schuiven we vanaf 12.30 uur aan in Gasterij Berg &amp; Dal in Slenaken. Niet meegewandeld? Je bent net zo welkom aan tafel. Om alvast het water in de mond te laten lopen: dit staat er op de lunchkaart.</p>
+<div class="menu">
+<div class="house">Gasterij Berg &amp; Dal · Slenaken</div>
+<h3>Lunchkaart</h3>
+<p class="sub">Maandag 28 december · vanaf 12.30 uur</p>
+<h4>Molenaarsbrood</h4>
+<ul class="dish"><li><div class="row"><b>Uitsmijter ham-kaas</b><span class="dots"></span><span class="eur">€ 13,50</span></div><p>Met spek + € 2,95</p></li><li><div class="row"><b>Carpaccio</b><span class="dots"></span><span class="eur">€ 16,25</span></div><p>Truffelmayonaise · pijnboompitten · zongedroogde tomaten · olijvencrumble · Grana Padano · rucola</p></li><li><div class="row"><b>Pulled pork</b><span class="dots"></span><span class="eur">€ 14,75</span></div><p>Geroosterd varkensvlees · coleslaw · barbecuesaus · rucola</p></li><li><div class="row"><b>Tonijn</b><span class="dots"></span><span class="eur">€ 16,25</span></div><p>Tonijn · wakame · zoetzure rode ui · nori krokant · sesammayonaise · wasabimayonaise · furikake</p></li><li><div class="row"><b>Burrata<svg class="veg" viewBox="0 0 16 16" role="img" aria-label="vegetarisch"><path d="M14 2C6 2 2 6 2 12c0 1 .3 1.6.6 2C4 9 7 7 10 6 7 8 5 10 4 14c7 0 10-5 10-12z" fill="#2e7d4f"/></svg></b><span class="dots"></span><span class="eur">€ 15,75</span></div><p>Cherrytomaten · basilicum · tomatensalsa · aceto balsamico · pijnboompitten · olijvencrumble · rucola</p></li><li><div class="row"><b>Crispy chicken</b><span class="dots"></span><span class="eur">€ 14,75</span></div><p>Coleslaw · sriracha mayonaise · spek · rucola</p></li><li><div class="row"><b>Brie<svg class="veg" viewBox="0 0 16 16" role="img" aria-label="vegetarisch"><path d="M14 2C6 2 2 6 2 12c0 1 .3 1.6.6 2C4 9 7 7 10 6 7 8 5 10 4 14c7 0 10-5 10-12z" fill="#2e7d4f"/></svg></b><span class="dots"></span><span class="eur">€ 13,75</span></div><p>Honing · komkommer · rucola · walnoten</p></li></ul>
+<p class="foot" style="margin:8px 0 0;text-align:left;font-style:italic">Op wit of bruin molenaarsbrood.</p>
+<h4>Kroketten</h4>
+<ul class="dish"><li><div class="row"><b>Limburgse Pasveld rundvleeskroketten</b><span class="dots"></span><span class="eur">€ 14,50</span></div><p>2 stuks · Limburgse mosterd · frites of brood</p></li><li><div class="row"><b>Oesterzwamkroketten<svg class="veg" viewBox="0 0 16 16" role="img" aria-label="vegetarisch"><path d="M14 2C6 2 2 6 2 12c0 1 .3 1.6.6 2C4 9 7 7 10 6 7 8 5 10 4 14c7 0 10-5 10-12z" fill="#2e7d4f"/></svg></b><span class="dots"></span><span class="eur">€ 14,50</span></div><p>2 stuks · truffelmayonaise · frites of brood</p></li><li><div class="row"><b>Garnalenkroketten</b><span class="dots"></span><span class="eur">€ 17,50</span></div><p>2 stuks · sriracha mayonaise · frites of brood</p></li></ul>
+<div class="tip"><strong>Tip voor de wandelaar:</strong> het <b>12 uurtje</b> (€ 15,95): soepje naar keuze, kleine uitsmijter ham-kaas en brood met kroket naar keuze (garnalenkroket + € 3,00). Daar loop je de middagwandeling makkelijk op uit!</div>
+<p class="foot"><svg class="veg" viewBox="0 0 16 16" role="img" aria-label="vegetarisch"><path d="M14 2C6 2 2 6 2 12c0 1 .3 1.6.6 2C4 9 7 7 10 6 7 8 5 10 4 14c7 0 10-5 10-12z" fill="#2e7d4f"/></svg> = vegetarisch · Prijzen volgens de kaart van december 2026, onder voorbehoud van wijzigingen.</p>
+</div>
 </div></div>
 </section>
 
@@ -290,11 +332,11 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 /* pagina's */
 const show=()=>{
  let h=(location.hash||'#home').slice(1);
- if(!['home','praktisch','route','fotos'].includes(h))h='home';
+ if(!['home','praktisch','route','lunch','fotos'].includes(h))h='home';
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.p===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  window.scrollTo(0,0);
- document.title=({home:'',praktisch:'Praktische zaken – ',route:'De routes – ',fotos:'Foto’s – '})[h]+'Onnozele Kinderen Wandeling';
+ document.title=({home:'',praktisch:'Praktische zaken – ',route:'De routes – ',lunch:'Lunch – ',fotos:'Foto’s – '})[h]+'Onnozele Kinderen Wandeling';
 };
 window.addEventListener('hashchange',show);
 show();
